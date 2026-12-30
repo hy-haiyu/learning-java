@@ -17,6 +17,9 @@ public class calculator{
 
             System.out.println("Available operations");
             System.out.println("(+, -, x, / , ^)");
+            System.out.println("1 : log with base 10.");
+            System.out.println("2 : Square root.");
+            System.out.println("3 : Cube root.");
             System.out.println("------------------");
             System.out.print("Enter your opertion:- ");
             operator = scanner.nextLine().charAt(0);
