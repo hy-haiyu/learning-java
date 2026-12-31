@@ -12,5 +12,7 @@ public class AreaOfRecangle {
         float Breadth = scanner.nextFloat();
 
         System.out.print("Area is:- " + (Length * Breadth));
+
+        scanner.close();
     }
 }

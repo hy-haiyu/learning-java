@@ -84,6 +84,9 @@ public class calculator{
             choice = scanner.nextLine().toLowerCase();
 
         } while(choice.equals("yes"));
+
+        scanner.close();
+
     }
 
     static double Divide(double num1, double num2) {
@@ -174,6 +177,6 @@ public class calculator{
         
     }
 
-
+    
 
 }
