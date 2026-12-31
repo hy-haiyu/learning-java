@@ -2,13 +2,10 @@ import java.util.Scanner;
 
 public class calculator{
     static Scanner scanner = new Scanner(System.in);
-    static double num1, num2, result;
-    static int base;
-    static boolean flag = true;
+    static double num1, num2;
     public static void main(String[] args) {
         
         char operator;
-        boolean validOperator;
         String choice = "yes";
 
         System.out.println("------------------");
@@ -19,7 +16,7 @@ public class calculator{
 
             System.out.println("Available operations");
             System.out.println("(+, -, x, / , ^)");
-            System.out.println("1 : log with base 10.");
+            System.out.println("1 : log.");
             System.out.println("2 : Square root.");
             System.out.println("3 : Cube root.");
             System.out.println("4: Factorial of a number.");
@@ -37,7 +34,20 @@ public class calculator{
                 num1 = scanner.nextDouble();
                 System.out.print("Enter the second number:- ");
                 num2 = scanner.nextDouble();
+                scanner.nextLine();
 
+            } else if ( operator == '2' || operator == '3' || operator == '4' || 
+                        operator == '5' ) 
+                {
+                System.out.print("Enter the number:- ");
+                num1 = scanner.nextDouble();
+                scanner.nextLine();
+                }
+
+            else if (operator == '6' || operator == '7' || operator == '8') {
+                System.out.print("Enter the angle:- ");
+                num1 = scanner.nextDouble();
+                scanner.nextLine();
             }
 
             switch(operator) {
@@ -48,18 +58,28 @@ public class calculator{
                 case '/' -> System.out.printf("Answer :- %.3f\n", Divide(num1, num2));
                 case '^' -> System.out.printf("Answer :- %.3f\n", Power());
                 case '1' -> LogAns();
-                case '2' -> System.out.printf("Answer :- %.3f\n", Power());
-                case '3' -> System.out.printf("Answer :- %.3f\n", Power());
-                case '4' -> System.out.printf("Answer :- %.3f\n", Power());
-                case '5' -> System.out.printf("Answer :- %.3f\n", Power());
-                case '6' -> System.out.printf("Answer :- %.3f\n", Power());
-                case '7' -> System.out.printf("Answer :- %.3f\n", Power());
-                case '8' -> System.out.printf("Answer :- %.3f\n", Power());
-                default -> System.out.println("nothing");
+                case '2' -> {
+
+                if (num1 < 0 ){
+                    System.out.println("Not Defined");
+                } else {
+                    System.out.printf("Answer :- %.3f\n", Math.sqrt(num1));
+                }
+                }
+                case '3' -> System.out.printf("Answer :- %.3f\n", Math.cbrt(num1));
+                case '4' -> Factorial(num1);
+                case '5' -> Percentage(num1);
+                case '6' -> System.out.printf("Answer :- %.3f\n", Math.sin(Math.toRadians(num1)));
+                case '7' -> System.out.printf("Answer :- %.3f\n", Math.cos(Math.toRadians(num1)));
+                case '8' -> System.out.printf("Answer :- %.3f\n", Math.tan(Math.toRadians(num1)));
+                default -> {
+                    System.out.println("Invalid Choice...");
+                    // choice = "no";
+                }
 
             }
 
-            scanner.nextLine();
+            // scanner.nextLine();
             System.out.print("wanna use again (yes/no):- ");
             choice = scanner.nextLine().toLowerCase();
 
@@ -84,21 +104,25 @@ public class calculator{
 
         System.out.print("Enter the power:- ");
         num2 = scanner.nextDouble();
+        scanner.nextLine();
         return Math.pow(num1, num2);
     }
 
     static void LogAns() {
+        int base;
         System.out.println("1 : log with base 10.");
         System.out.println("2 : custom base log.");
         System.out.println("3 : natural log.");
         System.out.print("Enter you choice:- ");
         num1 = scanner.nextInt();
+        scanner.nextLine();
 
         if (num1 == 1 || num1 == 2 || num1 == 3) {
             System.out.print("Enter the value:- ");
             num2 = scanner.nextInt();
+            scanner.nextLine();
         } else {
-            System.out.println("invalid input...");
+            System.out.println("invalid choice...");
 
         }
 
@@ -114,6 +138,7 @@ public class calculator{
         else if (num1 == 2) {
             System.out.print("Enter the the base:- ");
             base = scanner.nextInt();
+            scanner.nextLine();
             System.out.printf("Answer :- %.3f\n", Math.log(num2) / Math.log(base));
         }
 
@@ -122,5 +147,33 @@ public class calculator{
         }
 
     }
+
+    static void Factorial(double num1) {
+
+        if (num1 < 0) {
+
+            System.out.println("negative number does not have factorial...");
+
+        } else {
+            
+            num2 = 1;
+            for (int i = 1 ; i <= num1 ; i++)
+                num2 = num2 * i;
+
+            System.out.printf("Answer :- %.3f\n", num2);
+
+        }
+    }
+
+    static void Percentage(double num1) {
+        System.out.print("What percent do u want:- ");
+        num2 = scanner.nextDouble();
+        scanner.nextLine();
+
+        System.out.printf("Answer :- %.3f\n", (num1 * num2) / 100);
+        
+    }
+
+
 
 }
